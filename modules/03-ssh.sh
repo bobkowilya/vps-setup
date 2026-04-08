@@ -5,15 +5,12 @@ set -euo pipefail
 
 info "Configuring SSH..."
 
-SSHD_CONFIG="/etc/ssh/sshd_config"
-
-# Only backup once — don't overwrite original backup on subsequent runs
-if [[ ! -f "${SSHD_CONFIG}.bak" ]]; then
-  cp "$SSHD_CONFIG" "${SSHD_CONFIG}.bak"
-fi
-
-sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' "$SSHD_CONFIG"
-sed -i 's/^#\?PubkeyAuthentication.*/PubkeyAuthentication yes/' "$SSHD_CONFIG"
+# Use a drop-in file with low number (01) so it takes priority over
+# cloud provider defaults like 60-cloudimg-settings.conf (first-match-wins in OpenSSH)
+cat > /etc/ssh/sshd_config.d/01-vps-setup.conf << 'EOF'
+PasswordAuthentication yes
+PubkeyAuthentication yes
+EOF
 
 systemctl restart ssh
 info "SSH configured"
