@@ -16,4 +16,4 @@ mkdir -p "$WORK_DIR"
 echo "Downloading setup files..."
 curl -fsSL "$ARCHIVE_URL" | tar -xz -C "$WORK_DIR" --strip-components=1
 
-bash "$WORK_DIR/setup.sh"
+bash "$WORK_DIR/setup.sh" </dev/tty
