@@ -3,11 +3,11 @@ set -euo pipefail
 
 # =============================================================================
 # Bootstrap — download repo archive and run setup
-# Usage: curl -fsSL https://raw.githubusercontent.com/user/repo/main/start.sh | sudo bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/bobkowilya/vps-setup/master/start.sh | sudo bash
 # =============================================================================
 
-REPO_URL="https://github.com/user/repo"
-ARCHIVE_URL="$REPO_URL/archive/refs/heads/main.tar.gz"
+REPO_URL="https://github.com/bobkowilya/vps-setup"
+ARCHIVE_URL="$REPO_URL/archive/refs/heads/master.tar.gz"
 WORK_DIR="/tmp/vps-setup"
 
 rm -rf "$WORK_DIR"

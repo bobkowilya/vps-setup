@@ -20,7 +20,7 @@ Sets up a secure, production-ready server from scratch in a single command.
 ## Quick Start
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/user/repo/main/start.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/bobkowilya/vps-setup/master/start.sh | sudo bash
 ```
 
 After setup, log in as the new user in a **separate session** to verify access, then disable root SSH login:
