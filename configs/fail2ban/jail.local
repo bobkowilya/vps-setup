@@ -1,0 +1,12 @@
+[DEFAULT]
+# Ban time (86400 seconds = 24 hours)
+bantime  = 86400
+
+# Time frame to ban in sec(5 min)
+findtime  = 600
+
+# Fail count to ban
+maxretry = 5
+
+[sshd]
+enabled = true
